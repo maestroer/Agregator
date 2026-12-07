@@ -22,3 +22,33 @@ h1,h2,.school-copy h3,.calendar-head h3,.club-info h3,.forum-card h3{font-family
 @media(max-width:1050px){.main-nav{gap:13px;font-size:12px}.brand-copy{font-size:8px}.header-cta{font-size:12px;padding:11px 13px}}
 @media(max-width:760px){.site-header{height:72px}.main-nav{display:none;position:absolute;top:72px;left:0;right:0;padding:22px 6%;background:#111;flex-direction:column;gap:19px}.main-nav.open{display:flex}.main-nav a{font-size:17px}.brand-mark{font-size:27px}.brand-copy{font-size:8px}.header-cta{margin-left:auto;margin-right:13px}.inner-page{padding-top:72px}.page-hero{padding:82px 6% 55px}.page-hero h1{font-size:clamp(40px,10vw,64px)}.page-hero>p{font-size:14px}.page-hero-meta{gap:13px;font-size:8px}.school-rank-card{grid-template-columns:42px 1fr;gap:13px;padding:20px 16px}.rank-number{font-size:25px;align-self:start;padding-top:5px}.rank-score{display:none}.rank-facts{grid-template-columns:1fr;gap:12px}.rank-facts div{display:grid;grid-template-columns:1fr 1.2fr;align-items:center}.rank-facts span{font-size:7px}.rank-facts b{font-size:10px}.coach-callout{padding:55px 6%;}.coach-mark{display:none}.forum-grid{grid-template-columns:1fr}.forum-card-art{height:160px}.forum-card p{min-height:0}.footer-links{justify-content:flex-start;grid-column:1/-1}.site-footer{grid-template-columns:1fr 1fr;gap:17px}.site-footer .brand{grid-column:1/-1}.site-footer .footer-by{justify-self:start}.site-footer small{grid-column:1/-1}.ticker-track span{font-size:12px}.ticker-track{animation-duration:30s}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* Navigation and wordmark refinement */
+.brand-mark{
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+  display:inline-block!important;padding:0!important;margin:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:#fff!important;font-family:'Manrope',Arial,sans-serif!important;font-size:32px!important;
+  font-style:italic!important;font-weight:900!important;line-height:1!important;
+  letter-spacing:-.12em!important;transform:skew(-9deg);
+}
+.brand{gap:16px}
+.site-header{
+  position:fixed!important;top:0;left:0;right:0;
+  background:rgba(11,11,12,.84)!important;border-bottom:1px solid rgba(255,255,255,.1)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%);
+  box-shadow:0 10px 35px rgba(0,0,0,.18);
+}
+.main-nav{gap:clamp(18px,2vw,32px)!important;font-size:20px!important;font-weight:900!important;letter-spacing:-.035em;color:#f5f0e9!important}
+.main-nav a{font-weight:900!important;transition:color .2s ease,transform .2s ease}
+.main-nav a:hover{color:#fff;transform:translateY(-1px)}
+.header-cta{font-size:15px!important;font-weight:900!important}
+.inner-page{padding-top:100px!important}
+.page-hero{padding-top:95px!important}
+@media(max-width:1200px){.main-nav{gap:15px!important;font-size:17px!important}.brand-copy{font-size:8px}}
+@media(max-width:760px){
+  .site-header{height:72px!important}.brand-mark{font-size:29px!important}
+  .main-nav{top:72px!important;padding:24px 6%!important;gap:20px!important;background:rgba(12,12,13,.97)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .main-nav a{font-size:19px!important;font-weight:900!important}
+  .inner-page{padding-top:72px!important}.page-hero{padding-top:75px!important}
+}
