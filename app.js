@@ -10,8 +10,12 @@ nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 
 // Demo-only content. Replace with verified organizer submissions before publication.
+const daysEl = document.getElementById('calendarDays');
+if (daysEl) {
 const demoEvents = {
+  '2026-12-08': [{type:'training',name:'Групповое занятие — пример',time:'18:00',club:'Демо-школа №1',description:'Демонстрационная запись. Время и место не подтверждены.'}],
   '2026-12-11': [{type:'tournament',name:'Пятничный турнир — пример',time:'19:00',club:'Демо-клуб SPG',description:'Демонстрационная запись. Дата, формат и условия не подтверждены.'}],
+  '2026-12-15': [{type:'training',name:'Разбор игровых ситуаций — пример',time:'19:30',club:'Демо-школа №2',description:'Макет занятия, не реальный анонс.'}],
   '2026-12-18': [{type:'training',name:'Открытый урок — пример',time:'18:30',club:'Демо-школа SPG',description:'Макет обучающего мероприятия, не реальный анонс.'}],
   '2026-12-25': [{type:'special',name:'Зимний покерный вечер — пример',time:'20:00',club:'Демо-клуб SPG',description:'Демонстрационное событие для показа календаря.'}]
 };
@@ -20,7 +24,6 @@ const dayNames = ['вс','пн','вт','ср','чт','пт','сб'];
 let shownYear = 2026;
 let shownMonth = 11;
 let selectedDate = '2026-12-11';
-const daysEl = document.getElementById('calendarDays');
 const monthLabel = document.getElementById('monthLabel');
 const selectedDateEl = document.getElementById('selectedDate');
 const eventList = document.getElementById('eventList');
@@ -67,6 +70,7 @@ function renderCalendar() {
 document.getElementById('prevMonth')?.addEventListener('click',()=>{shownMonth--;if(shownMonth<0){shownMonth=11;shownYear--;}renderCalendar();});
 document.getElementById('nextMonth')?.addEventListener('click',()=>{shownMonth++;if(shownMonth>11){shownMonth=0;shownYear++;}renderCalendar();});
 renderCalendar();renderEvents(selectedDate);
+}
 
 // Client-side demo filters for the sample club cards.
 const filterButtons=[...document.querySelectorAll('.filter')];
