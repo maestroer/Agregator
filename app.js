@@ -12,18 +12,13 @@ nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 // Demo-only content. Replace with verified organizer submissions before publication.
 const daysEl = document.getElementById('calendarDays');
 if (daysEl) {
-const demoEvents = {
-  '2026-12-08': [{type:'training',name:'Групповое занятие — пример',time:'18:00',club:'Демо-школа №1',description:'Демонстрационная запись. Время и место не подтверждены.'}],
-  '2026-12-11': [{type:'tournament',name:'Пятничный турнир — пример',time:'19:00',club:'Демо-клуб SPG',description:'Демонстрационная запись. Дата, формат и условия не подтверждены.'}],
-  '2026-12-15': [{type:'training',name:'Разбор игровых ситуаций — пример',time:'19:30',club:'Демо-школа №2',description:'Макет занятия, не реальный анонс.'}],
-  '2026-12-18': [{type:'training',name:'Открытый урок — пример',time:'18:30',club:'Демо-школа SPG',description:'Макет обучающего мероприятия, не реальный анонс.'}],
-  '2026-12-25': [{type:'special',name:'Зимний покерный вечер — пример',time:'20:00',club:'Демо-клуб SPG',description:'Демонстрационное событие для показа календаря.'}]
-};
+// Заполняется подтверждёнными анонсами организаторов.
+const demoEvents = {};
 const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const dayNames = ['вс','пн','вт','ср','чт','пт','сб'];
-let shownYear = 2026;
-let shownMonth = 11;
-let selectedDate = '2026-12-11';
+let shownYear = new Date().getFullYear();
+let shownMonth = new Date().getMonth();
+let selectedDate = `${shownYear}-${String(shownMonth+1).padStart(2,'0')}-${String(new Date().getDate()).padStart(2,'0')}`;
 const monthLabel = document.getElementById('monthLabel');
 const selectedDateEl = document.getElementById('selectedDate');
 const eventList = document.getElementById('eventList');
@@ -39,10 +34,10 @@ function renderEvents(key) {
   selectedDateEl.textContent = `${d} ${monthNames[m-1].toLowerCase()}`;
   const events = demoEvents[key] || [];
   if (!events.length) {
-    eventList.innerHTML = `<div class="empty-events"><span>✳</span><h3>Пока тихо</h3><p>На эту дату демонстрационных событий нет. Загляни на другие дни календаря.</p></div>`;
+    eventList.innerHTML = `<div class="empty-events"><span>✳</span><h3>Анонсов пока нет</h3><p>Подтверждённое расписание появится после публикации клубами и школами.</p></div>`;
     return;
   }
-  eventList.innerHTML = events.map(e => `<article class="event-item ${eventClass(e.type)}"><div class="event-type">${eventLabel(e.type)} · ДЕМО</div><h4>${e.name}</h4><div class="event-time">${e.time} · ${e.club}</div><p>${e.description}</p></article>`).join('');
+  eventList.innerHTML = events.map(e => `<article class="event-item ${eventClass(e.type)}"><div class="event-type">${eventLabel(e.type)}</div><h4>${e.name}</h4><div class="event-time">${e.time} · ${e.club}</div><p>${e.description}</p></article>`).join('');
 }
 function renderCalendar() {
   monthLabel.textContent = `${monthNames[shownMonth]} ${shownYear}`;
