@@ -64,3 +64,46 @@ h1,h2,.school-copy h3,.calendar-head h3,.club-info h3,.forum-card h3{font-family
   .main-nav a{font-size:19px!important;font-weight:900!important}
   .inner-page{padding-top:72px!important}.page-hero{padding-top:75px!important}
 }
+.club-film {margin:0;padding:16px 20px;border-top:1px solid var(--line)}
+.club-film video {display:block;width:100%;aspect-ratio:16/9;background:#171519}
+.club-film figcaption {margin-top:9px;color:#c7bbb0;font-size:13px;line-height:1.55}
+.club-film a {text-decoration:underline}
+.journal details {max-width:780px;border-top:1px solid var(--line);padding:16px 0}
+.journal summary {cursor:pointer;color:var(--gold)}
+.journal summary small {font-size:13px}
+.journal summary strong {display:block;margin:8px 0;color:var(--text);font-size:clamp(20px,3vw,32px)}
+.journal details p {max-width:65ch;margin:16px 0;line-height:1.75;color:#d9d0c6}
+
+/* Club profile text */
+.club-card .visual-number { font-size: 16px; font-weight: 500; }
+.club-card .visual-label,
+.club-card .status { font-size: 11px; font-weight: 500; }
+.club-card .card-index,
+.club-card .review-count { font-size: 12px; font-weight: 500; }
+.club-card .club-meta,
+.club-card .rating-na small,
+.club-card .club-facts dd { font-size: 14px; font-weight: 500; }
+.club-card .rating-na { font-size: 29px; font-weight: 700; }
+.club-card .club-tags,
+.club-card .club-contact { font-size: 13px; font-weight: 500; }
+.club-card .club-facts dt { font-size: 12px; font-weight: 900; }
+.club-card figcaption { font-size: 17px; font-weight: 500; }
+.club-card .card-topline,
+.club-card .rating-row { flex-wrap: wrap; gap: 6px 12px; }
+
+@media (max-width: 650px) {
+  .clubs-section { padding-inline: clamp(8px, 3vw, 18px); }
+  .club-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 12px);
+  }
+  .club-grid .club-card[hidden] { display: none; }
+  .club-card { overflow-wrap: anywhere; }
+  .club-card .club-visual { height: clamp(116px, 32vw, 166px); }
+  .club-card .visual-suit { font-size: clamp(74px, 20vw, 114px); }
+  .club-card .visual-number { top: 8px; left: 9px; }
+  .club-card .visual-label { right: 9px; bottom: 7px; }
+  .club-card .club-info,
+  .club-card .club-film { padding: clamp(8px, 2.4vw, 14px); }
+  .club-card .club-facts { grid-template-columns: minmax(0, 1fr); }
+}
