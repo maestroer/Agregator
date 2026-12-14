@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вход для клубов — SPG</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">SPG</span><span class="brand-copy">НЕЗАВИСИМЫЙ КАТАЛОГ<br>СПОРТИВНОГО ПОКЕРА РФ</span></a><nav class="main-nav" aria-label="Главная навигация"><a href="index.html#clubs">Клубы</a><a href="school.html">Школы</a><a href="index.html#events">Календарь</a><a href="forum.html">Форум</a><a href="index.html#criteria">Сотрудничество</a><a class="active" aria-current="page" href="login.html">Вход</a></nav><a class="header-cta" href="https://t.me/northstrean" target="_blank" rel="noopener">Связаться <span>↗</span></a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button></header>
+<main class="account">
+<h1>Профиль клуба</h1>
+<form id="club-account" method="post">
+<label>Действие<select id="action"><option value="login">Вход</option><option value="register">Регистрация клуба</option></select></label>
+<label id="name-row" hidden>Название клуба<input id="club-name" maxlength="100" autocomplete="organization"></label>
+<label>Способ входа<select id="method"><option value="phone">Номер телефона</option><option value="inn">ИНН</option><option value="email">Почта Mail.ru или Яндекса</option><option value="vk" disabled>VK ID · пока недоступен</option><option value="max" disabled>MAX · пока недоступен</option></select></label>
+<label><span id="id-label">Телефон</span><input id="identity" type="tel" autocomplete="username" required></label>
+<label>Пароль<input id="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+<button class="button button-red" id="submit-account">Войти</button></form>
+<section id="profile" hidden><h2 id="profile-name"></h2><p>Клубный аккаунт · представитель не подтверждён</p><button id="logout" class="button">Выйти</button></section>
+<p id="account-status" role="status"></p></main>
+<script src="app.js"></script><script src="login.js"></script></body></html>
