@@ -115,3 +115,8 @@ h1,h2,.school-copy h3,.calendar-head h3,.club-info h3,.forum-card h3{font-family
 .account [hidden] {display:none}
 #account-status {margin-top:20px;line-height:1.55}
 @media(min-width:651px) and (max-width:760px){.menu-toggle{display:block}}
+.hero-art.spg-art {display:grid;align-items:center;width:47%;right:3%;opacity:1;transform:none}
+@media (max-width:650px) {
+  .hero:has(.spg-art) {display:flex;flex-direction:column;justify-content:center;gap:24px;min-height:auto}
+  .hero-art.spg-art {position:relative;inset:auto;width:100%;height:auto}
+}

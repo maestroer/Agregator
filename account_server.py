@@ -22,7 +22,7 @@ app.config.update(SECRET_KEY=os.environ['SESSION_SECRET'], SESSION_COOKIE_HTTPON
                   SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=os.getenv('LOCAL_HTTP') != '1',
                   MAX_CONTENT_LENGTH=16384, PERMANENT_SESSION_LIFETIME=timedelta(days=7))
 DB = os.environ['ACCOUNT_DB']
-SHELL = {'index.html','login.html','school.html','forum.html','app.js','login.js','styles.css'}
+SHELL = {'index.html','login.html','school.html','forum.html','app.js','spg-logo.js','login.js','styles.css'}
 DUMMY = generate_password_hash(secrets.token_hex(24))
 
 
